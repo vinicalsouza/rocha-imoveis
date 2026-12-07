@@ -76,14 +76,14 @@
       .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; background: var(--accent); color: var(--accent-ink); font-weight: 800; text-decoration: none; padding: 12px 26px; border-radius: 10px; border: none; cursor: pointer; font-size: 1rem; font-family: inherit; transition: transform 0.15s, box-shadow 0.15s; }
       .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
       .btn-sm { min-height: 44px; padding: 10px 18px; font-size: 0.92rem; }
-      .btn-gold { background: var(--gold); color: #fff; }
+      .btn-gold { background: var(--gold); color: #08130d; }
       .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
       .menu-btn { display: none; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; background: none; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font-size: 1.35rem; cursor: pointer; }
       /* Hero */
       .hero { padding: 0; background: var(--hero-bg); color: #f2f5f2; }
       .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: stretch; }
       .hero-text { padding: 68px 40px 68px 0; }
-      .demo-badge { display: inline-block; background: var(--gold); color: #fff; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.04em; padding: 8px 16px; border-radius: 999px; margin-bottom: 20px; }
+      .demo-badge { display: inline-block; background: var(--gold); color: #08130d; font-weight: 800; font-size: 0.82rem; letter-spacing: 0.04em; padding: 8px 16px; border-radius: 999px; margin-bottom: 20px; }
       .hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.15rem); margin-bottom: 16px; color: #fff; }
       .hero p.lead { color: #c3d2c9; margin-bottom: 26px; }
       .hero-media img { width: 100%; height: 100%; min-height: 460px; object-fit: cover; }
@@ -188,6 +188,12 @@
         .wa-float span { display: none; }
         .wa-float { padding: 14px 16px; }
       }
+      /* Acessibilidade (WCAG 2.1 AA) */
+      :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        html { scroll-behavior: auto !important; }
+      }
     </style>
   </head>
   <body>
@@ -195,12 +201,14 @@
       <div class="wrap nav">
         <a class="logo" href="#">Rocha Imóveis<small>SÃO ROQUE • SP</small></a>
         <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">☰</button>
-        <ul class="nav-links" id="navLinks">
+        <nav aria-label="Navegação principal">
+          <ul class="nav-links" id="navLinks">
           <li><a href="#imoveis">Imóveis</a></li>
           <li><a href="#sobre">A imobiliária</a></li>
           <li><a href="#depoimentos">Depoimentos</a></li>
           <li><a href="#contato">Contato</a></li>
-        </ul>
+          </ul>
+        </nav>
         <a class="btn btn-sm" href="#contato">Anuncie seu imóvel</a>
       </div>
     </header>
